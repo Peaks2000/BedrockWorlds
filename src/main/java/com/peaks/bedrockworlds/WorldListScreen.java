@@ -115,8 +115,8 @@ public final class WorldListScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, 14, -1);
         int y = height - 67;
         for (var line : font.split(Component.literal(status), width - 32)) {

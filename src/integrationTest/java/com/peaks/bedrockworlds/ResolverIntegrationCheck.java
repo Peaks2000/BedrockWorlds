@@ -5,6 +5,7 @@ package com.peaks.bedrockworlds;
 import com.viaversion.viafabricplus.injection.access.core.IServerData;
 import com.viaversion.viafabricplus.protocoltranslator.ProtocolTranslator;
 import com.viaversion.viafabricplus.protocoltranslator.ProtocolTranslationImpl;
+import com.viaversion.viafabricplus.util.bedrock.BedrockProtocolCompatibility;
 import com.viaversion.viafabricplus.util.bedrock.CompatibilityViaBedrockRuntime;
 import com.viaversion.viafabricplus.util.bedrock.NetherNetInetSocketAddress;
 import java.net.URI;
@@ -15,6 +16,8 @@ import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.client.multiplayer.resolver.ServerNameResolver;
@@ -42,6 +45,19 @@ public final class ResolverIntegrationCheck implements ClientModInitializer {
     }
 
     private static void check(Minecraft client) throws Exception {
+        if (BedrockProtocolCompatibility.protocolForGameVersion(ServerRuntime.VERSION)
+            != BedrockProtocolCompatibility.CURRENT_PROTOCOL) {
+            throw new AssertionError("Managed server does not match the translator");
+        }
+        var parent = client.gui.screen();
+        client.gui.setScreen(new SelectWorldScreen(parent));
+        press(client, "Bedrock Worlds");
+        press(client, "Create New World");
+        press(client, "Add-ons…");
+        if (!(client.gui.screen() instanceof AddOnsScreen)) {
+            throw new AssertionError("Could not open the add-on picker");
+        }
+        client.gui.setScreen(parent);
         var active = BedrockWorlds.class.getDeclaredField("active");
         active.setAccessible(true);
         if (active.get(null) != null) {
@@ -100,8 +116,14 @@ public final class ResolverIntegrationCheck implements ClientModInitializer {
         }
     }
 
+    private static void press(Minecraft client, String label) {
+        client.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+            .filter(button -> button.active && button.isVisible() && button.getMessage().getString().equals(label))
+            .findFirst().orElseThrow(() -> new AssertionError("Missing button: " + label)).onPress(null);
+    }
+
     private static java.net.InetSocketAddress resolve(String host, int port) {
-        return ServerNameResolver.DEFAULT.resolveAddress(new ServerAddress(host, port)).orElseThrow()
+        return ServerNameResolver.DEFAULT.resolveAddress(ServerAddress.parseString(host + ":" + port)).orElseThrow()
             .asInetSocketAddress();
     }
 

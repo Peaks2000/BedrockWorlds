@@ -86,7 +86,7 @@ final class MarketplaceScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             extractDefaultSprite(graphics);
             int available = getWidth() - 20;
             graphics.text(font, Component.literal(fit(name, available)), getX() + 10, getY() + 5, active ? 0xffffffff : 0xffcccccc);
@@ -144,8 +144,8 @@ final class MarketplaceScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, 14, -1);
         int y = height - 83;
         for (var line : font.split(Component.literal(status), Math.max(90, Math.min(420, width - 24) - 10))) {

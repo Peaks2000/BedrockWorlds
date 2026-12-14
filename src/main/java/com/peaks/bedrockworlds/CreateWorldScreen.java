@@ -202,8 +202,8 @@ final class CreateWorldScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, top - 16, -1);
         graphics.text(font, "World Name", left, top, 0xffdddddd);
         graphics.text(font, "Seed (optional)", left + (panelWidth - 4) / 2 + 4, top, 0xffdddddd);

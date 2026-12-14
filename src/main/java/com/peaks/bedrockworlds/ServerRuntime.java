@@ -20,11 +20,11 @@ import java.util.Set;
 import java.util.zip.ZipInputStream;
 
 enum ServerRuntime {
-    WINDOWS("win", "0c04d5b34ef72a30a18847a9fc9324b0be24b6ff80c3531af841eb81848295c5"),
-    LINUX("linux", "b40b04c8f5a7c42a19ee685c22fc593e66116b9c22741b8c75489306b252ff62"),
+    WINDOWS("win", "f6ab4f35d22a74bfe2cb578fe071d58a99ff37bda49baff455319dfd6a9cc82c"),
+    LINUX("linux", "495b0440c31fe2eb721fe9a3c57144456dda202e70c464fac96dc501670560fb"),
     MAC(LINUX.platform, LINUX.checksum);
 
-    static final String VERSION = "1.26.63.1";
+    static final String VERSION = "1.26.70.3";
     static final URI DOWNLOAD_PAGE = URI.create("https://www.minecraft.net/en-us/download/server/bedrock");
     private static final Set<String> SERVER_SETTINGS = Set.of("allowlist.json", "server.properties", "permissions.json");
     private final String platform;
@@ -64,7 +64,6 @@ enum ServerRuntime {
         if (installed(root)) {
             return;
         }
-        Files.deleteIfExists(root.resolve(".server-" + platform + "-" + VERSION));
         Path staging = Files.createTempDirectory(root, ".server-install-");
         try {
             Path zip = staging.resolve("server.zip");
@@ -100,6 +99,14 @@ enum ServerRuntime {
                 }
             }
 
+            // Older versions share this executable. Invalidate their markers before replacing it.
+            try (var markers = Files.newDirectoryStream(root, ".server-" + platform + "-[0-9]*")) {
+                for (Path marker : markers) {
+                    if (Files.isRegularFile(marker, java.nio.file.LinkOption.NOFOLLOW_LINKS) && Files.size(marker) == 0) {
+                        Files.delete(marker);
+                    }
+                }
+            }
             // Keep mutable world data outside the set of paths owned by the server archive.
             try (var paths = Files.list(extracted)) {
                 for (Path path : paths.toList()) {

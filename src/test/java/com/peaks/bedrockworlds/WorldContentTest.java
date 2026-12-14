@@ -71,12 +71,13 @@ public final class WorldContentTest {
             }
 
             var contents = new JsonArray();
-            for (String version : List.of("1.0.0", "1.26.0", "1.27.0")) {
+            for (String version : List.of("1.0.0", "1.26.0", "1.26.70", "1.27.0")) {
                 var content = new JsonObject();content.addProperty("Type", "resourcebinary");
                 content.addProperty("MinClientVersion", version);content.addProperty("MaxClientVersion", "65535.65535.65535");
                 contents.add(content);
             }
             check(MarketplaceContent.downloads(contents, "1.26.63").getFirst().get("MinClientVersion").getAsString().equals("1.26.0"), "compatible download selected");
+            check(MarketplaceContent.downloads(contents, "1.26.70").getFirst().get("MinClientVersion").getAsString().equals("1.26.70"), "26.70 download selected");
 
             Path template = Files.createDirectory(root.resolve("template"));
             Files.createDirectories(template.resolve("db"));Files.write(template.resolve("db/sentinel.ldb"), database);
