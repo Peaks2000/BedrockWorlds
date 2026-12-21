@@ -1,8 +1,8 @@
 # Bedrock Worlds for ViaFabricPlusPeaks
 
-Bedrock Worlds 0.5.0 is a separate Fabric client mod for Minecraft Java 26.4 and Java 25. Install it alongside ViaFabricPlusPeaks 6.5.0 using Fabric Loader 0.20.1 or newer. For Minecraft 26.3, use the [previous release](https://github.com/Peaks2000/BedrockWorlds/releases/tag/v0.4.3).
+Bedrock Worlds 0.5.1 is a separate Fabric client mod for Minecraft Java 26.4.1 and Java 25. It works with the regular and Modrinth editions of ViaFabricPlusPeaks 6.11.3 and 6.12.1 and requires Fabric Loader 0.20.1 or newer. For Minecraft 26.4, use [0.5.0](https://github.com/Peaks2000/BedrockWorlds/releases/tag/v0.5.0). For Minecraft 26.3, use [0.4.3](https://github.com/Peaks2000/BedrockWorlds/releases/tag/v0.4.3).
 
-Before opening an older world, back up the instance’s `Bedrock worlds/worlds` folder with Minecraft closed. The first launch prompts for the updated server download. Opening a save with a newer server can change its format.
+Before opening an older world, back up the instance’s `Bedrock worlds/worlds` folder with Minecraft closed. This update keeps Bedrock Dedicated Server 1.26.70.3. The first launch prompts for a download if that server is missing.
 
 1. Link your Microsoft Bedrock account in ViaFabricPlusPeaks.
 2. Open **Singleplayer → Bedrock Worlds → Create New World**. Choose the name, seed, game mode and difficulty.
@@ -28,13 +28,13 @@ To diagnose a server startup error, open `Bedrock worlds/bedrock-server.log` in 
 
 ## Build
 
-Use JDK 25. Put the ViaFabricPlusPeaks 6.5.0 JAR in `libs`, or pass its path to Gradle.
+Use JDK 25. Put the ViaFabricPlusPeaks 6.12.1 JAR in `libs`, or pass its path to Gradle.
 
 ```sh
-./gradlew -PviaFabricPlusJar=/path/to/ViaFabricPlusPeaks-6.5.0.jar build
+./gradlew -PviaFabricPlusJar=/path/to/ViaFabricPlusPeaks-6.12.1.jar build
 ```
 
-On Windows use `gradlew.bat`. The result is `build/libs/bedrock-worlds-0.5.0.jar`.
+On Windows use `gradlew.bat`. The result is `build/libs/bedrock-worlds-0.5.1.jar`.
 
 Marketplace protocol reference: [read-only entitlement request](https://github.com/Daniel-Ric/PlayFab-Purchase-Service/blob/8ff0ecf82fbaeea756c6ccf35b13f930982c1e79/src/services/minecraft.service.js) and [PlayFab Get Items](https://learn.microsoft.com/en-us/rest/api/playfab/economy/catalog/get-items?view=playfab-rest).
 
@@ -43,7 +43,7 @@ Marketplace protocol reference: [read-only entitlement request](https://github.c
 Run this check against an installed ViaFabricPlusPeaks JAR with a graphical development environment:
 
 ```sh
-./gradlew -PviaFabricPlusJar=/path/to/ViaFabricPlusPeaks-6.5.0.jar -I tests/resolver-smoke.gradle runClient
+./gradlew -PviaFabricPlusJar=/path/to/ViaFabricPlusPeaks-6.12.1.jar -I tests/resolver-smoke.gradle runClient
 ```
 
 The isolated client uses synthetic session data and does not sign in or start a server. It opens Singleplayer → Bedrock Worlds → Create New World → Add-ons, checks the managed server protocol, and verifies the actual mixed-in resolver with Java, maintained Bedrock and isolated Bedrock selected, plus unrelated addresses and stopped-session guards, then exits. Require `RESOLVER RESULT PASS`. Run a normal `clean build` afterward to produce a distributable without the integration entrypoint.
